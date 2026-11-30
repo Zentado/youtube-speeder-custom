@@ -13,6 +13,7 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   width: 315px;
   user-select: none;
+  transform-origin: top left;
 }
 
 .speeder-header {
@@ -21,12 +22,18 @@
   font-size: 16px;
   font-weight: bold;
   margin-bottom: 8px;
+  cursor: grab;
+  padding: 2px 24px;
+}
+
+.speeder-header:active {
+  cursor: grabbing;
 }
 
 .speeder-gear-btn {
   position: absolute;
   right: 0;
-  top: -2px;
+  top: 0;
   background: transparent;
   border: none;
   color: #aaaaaa;
@@ -89,6 +96,24 @@
   background: #666666;
 }
 
+/* Alça de redimensionamento diagonal */
+.speeder-resize-handle {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  opacity: 0.45;
+  transition: opacity 0.15s;
+  background: linear-gradient(135deg, transparent 50%, #ffffff 50%, #ffffff 62%, transparent 62%, transparent 75%, #ffffff 75%, #ffffff 87%, transparent 87%);
+  border-bottom-right-radius: 10px;
+}
+
+.speeder-resize-handle:hover {
+  opacity: 0.95;
+}
+
 /* Menu de contexto (Botão direito) */
 #speeder-context-menu {
   position: fixed;
@@ -139,7 +164,7 @@
   background: #181818;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 12px;
-  width: 460px;
+  width: 470px;
   max-width: 92vw;
   max-height: 85vh;
   display: flex;
@@ -188,6 +213,37 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+/* Grade de posições pré-setadas */
+.speeder-pos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.speeder-pos-btn {
+  background: #252525;
+  color: #dddddd;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 7px 6px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.speeder-pos-btn:hover {
+  background: #353535;
+  color: #ffffff;
+}
+
+.speeder-pos-btn.active {
+  background: #ffffff;
+  color: #111111;
+  font-weight: bold;
+  border-color: #ffffff;
 }
 
 .speeder-form-row {

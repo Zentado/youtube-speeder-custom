@@ -8,7 +8,14 @@ const DEFAULT_CONFIG = {
     { key: "d", action: "inc", value: 0.25 },
     { key: "s", action: "dec", value: 0.25 },
     { key: "v", action: "toggle", value: 0 }
-  ]
+  ],
+  position: {
+    mode: "preset",
+    preset: "top-right",
+    left: null,
+    top: null
+  },
+  scale: 1.0
 };
 
 let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
@@ -41,6 +48,204 @@ function getActionDescription(item) {
   return "";
 }
 
+/* ---------------- POSICIONAMENTO, ARRASTAR & ESCALA PROPORCIONAL ---------------- */
+
+function applyPanelTransformAndPosition() {
+  const panel = document.getElementById("speeder-panel");
+  if (!panel) return;
+
+  const pos = config.position || DEFAULT_CONFIG.position;
+  const scale = config.scale || 1.0;
+
+  panel.style.top = "auto";
+  panel.style.bottom = "auto";
+  panel.style.left = "auto";
+  panel.style.right = "auto";
+
+  if (pos.mode === "custom" && pos.left !== null && pos.top !== null) {
+    panel.style.transformOrigin = "top left";
+    panel.style.transform = `scale(${scale})`;
+
+    const scaledW = panel.offsetWidth * scale;
+    const scaledH = panel.offsetHeight * scale;
+    const maxLeft = Math.max(0, window.innerWidth - scaledW);
+    const maxTop = Math.max(0, window.innerHeight - scaledH);
+
+    panel.style.left = `${Math.min(Math.max(0, pos.left), maxLeft)}px`;
+    panel.style.top = `${Math.min(Math.max(0, pos.top), maxTop)}px`;
+    return;
+  }
+
+  switch (pos.preset) {
+    case "top-left":
+      panel.style.transformOrigin = "top left";
+      panel.style.transform = `scale(${scale})`;
+      panel.style.top = "70px";
+      panel.style.left = "24px";
+      break;
+    case "top-center":
+      panel.style.transformOrigin = "top center";
+      panel.style.transform = `translateX(-50%) scale(${scale})`;
+      panel.style.top = "70px";
+      panel.style.left = "50%";
+      break;
+    case "bottom-left":
+      panel.style.transformOrigin = "bottom left";
+      panel.style.transform = `scale(${scale})`;
+      panel.style.bottom = "75px";
+      panel.style.left = "24px";
+      break;
+    case "bottom-center":
+      panel.style.transformOrigin = "bottom center";
+      panel.style.transform = `translateX(-50%) scale(${scale})`;
+      panel.style.bottom = "75px";
+      panel.style.left = "50%";
+      break;
+    case "bottom-right":
+      panel.style.transformOrigin = "bottom right";
+      panel.style.transform = `scale(${scale})`;
+      panel.style.bottom = "75px";
+      panel.style.right = "24px";
+      break;
+    case "top-right":
+    default:
+      panel.style.transformOrigin = "top right";
+      panel.style.transform = `scale(${scale})`;
+      panel.style.top = "70px";
+      panel.style.right = "24px";
+      break;
+  }
+}
+
+function updatePresetButtonsUI() {
+  const activePreset = config.position?.mode === "preset" ? config.position.preset : null;
+  document.querySelectorAll(".speeder-pos-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-pos") === activePreset);
+  });
+}
+
+function makePanelDraggable(panel, handle) {
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  handle.addEventListener("mousedown", (e) => {
+    if (e.button !== 0 || e.target.closest("button")) return;
+    isDragging = true;
+
+    const rect = panel.getBoundingClientRect();
+    const scale = config.scale || 1.0;
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+
+    panel.style.transformOrigin = "top left";
+    panel.style.transform = `scale(${scale})`;
+    panel.style.right = "auto";
+    panel.style.bottom = "auto";
+    panel.style.left = `${rect.left}px`;
+    panel.style.top = `${rect.top}px`;
+
+    e.preventDefault();
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    const scale = config.scale || 1.0;
+    const maxLeft = Math.max(0, window.innerWidth - panel.offsetWidth * scale);
+    const maxTop = Math.max(0, window.innerHeight - panel.offsetHeight * scale);
+
+    const newLeft = Math.min(Math.max(0, e.clientX - offsetX), maxLeft);
+    const newTop = Math.min(Math.max(0, e.clientY - offsetY), maxTop);
+
+    panel.style.left = `${newLeft}px`;
+    panel.style.top = `${newTop}px`;
+  });
+
+  document.addEventListener("mouseup", () => {
+    if (!isDragging) return;
+    isDragging = false;
+
+    const rect = panel.getBoundingClientRect();
+    config.position = {
+      mode: "custom",
+      preset: null,
+      left: Math.round(rect.left),
+      top: Math.round(rect.top)
+    };
+    saveConfig();
+    updatePresetButtonsUI();
+  });
+}
+
+function makePanelResizable(panel, handle) {
+  let isResizing = false;
+  let startX = 0;
+  let startY = 0;
+  let startScale = 1.0;
+  let anchorLeft = 0;
+  let anchorTop = 0;
+
+  handle.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    isResizing = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    startScale = config.scale || 1.0;
+
+    // Fixa o canto superior esquerdo atual durante o movimento diagonal
+    const rect = panel.getBoundingClientRect();
+    anchorLeft = rect.left;
+    anchorTop = rect.top;
+
+    panel.style.transformOrigin = "top left";
+    panel.style.right = "auto";
+    panel.style.bottom = "auto";
+    panel.style.left = `${anchorLeft}px`;
+    panel.style.top = `${anchorTop}px`;
+    panel.style.transform = `scale(${startScale})`;
+
+    e.preventDefault();
+    e.stopPropagation();
+  });
+
+  document.addEventListener("mousemove", (e) => {
+    if (!isResizing) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const baseW = panel.offsetWidth;
+    const baseH = panel.offsetHeight;
+
+    // Calcula a variação proporcional na diagonal
+    const scaleDelta = ((dx / baseW) + (dy / baseH)) / 2;
+    let newScale = Math.min(2.0, Math.max(0.6, startScale + scaleDelta));
+
+    // Limita para não ultrapassar a borda direita/inferior da janela
+    const maxScaleW = (window.innerWidth - anchorLeft) / baseW;
+    const maxScaleH = (window.innerHeight - anchorTop) / baseH;
+    newScale = Math.min(newScale, maxScaleW, maxScaleH);
+    newScale = Math.max(0.6, Number(newScale.toFixed(2)));
+
+    config.scale = newScale;
+    panel.style.transform = `scale(${newScale})`;
+  });
+
+  document.addEventListener("mouseup", () => {
+    if (!isResizing) return;
+    isResizing = false;
+
+    // Se estava em posição pré-setada, reaplica o ancoramento com a nova escala; se era custom, salva o canto atual
+    if (config.position?.mode === "custom") {
+      config.position.left = Math.round(anchorLeft);
+      config.position.top = Math.round(anchorTop);
+    }
+    applyPanelTransformAndPosition();
+    saveConfig();
+  });
+}
+
+window.addEventListener("resize", applyPanelTransformAndPosition);
+
 /* ---------------- MENU DE CONTEXTO (BOTÃO DIREITO) ---------------- */
 
 function hideContextMenu() {
@@ -69,7 +274,7 @@ function showContextMenu(x, y, presetValue = null) {
 
   const settingsOpt = document.createElement("div");
   settingsOpt.className = "speeder-ctx-item";
-  settingsOpt.innerHTML = `<span>⚙️</span> Configurações de atalhos`;
+  settingsOpt.innerHTML = `<span>⚙️</span> Configurações`;
   settingsOpt.onclick = () => {
     hideContextMenu();
     openSettingsModal();
@@ -123,12 +328,13 @@ function renderPresets() {
       config.presets.sort((a, b) => a - b);
       saveConfig();
       renderPresets();
+      applyPanelTransformAndPosition();
     }
   };
   container.appendChild(addBtn);
 }
 
-/* ---------------- TELA DE CONFIGURAÇÕES DE ATALHOS ---------------- */
+/* ---------------- TELA DE CONFIGURAÇÕES ---------------- */
 
 function renderShortcutsList() {
   const list = document.getElementById("speeder-key-list");
@@ -195,6 +401,7 @@ function openSettingsModal() {
   if (!overlay) return;
   resetShortcutForm();
   renderShortcutsList();
+  updatePresetButtonsUI();
   overlay.style.display = "flex";
 }
 
@@ -212,9 +419,9 @@ function injectUI() {
   const panel = document.createElement("div");
   panel.id = "speeder-panel";
   panel.innerHTML = `
-    <div class="speeder-header">
+    <div class="speeder-header" id="speeder-drag-handle" title="Arraste para mover pela tela">
       <span id="speeder-current">1.00x</span>
-      <button class="speeder-gear-btn" id="speeder-open-settings" title="Configurações de atalhos">⚙️</button>
+      <button class="speeder-gear-btn" id="speeder-open-settings" title="Configurações">⚙️</button>
     </div>
     <div class="speeder-slider-row">
       <span>0.1x</span>
@@ -222,8 +429,14 @@ function injectUI() {
       <span>16x</span>
     </div>
     <div class="speeder-presets" id="speeder-presets"></div>
+    <div class="speeder-resize-handle" id="speeder-resize-handle" title="Arraste na diagonal para redimensionar"></div>
   `;
   document.body.appendChild(panel);
+
+  makePanelDraggable(panel, document.getElementById("speeder-drag-handle"));
+  makePanelResizable(panel, document.getElementById("speeder-resize-handle"));
+  renderPresets();
+  applyPanelTransformAndPosition();
 
   panel.oncontextmenu = (e) => {
     e.preventDefault();
@@ -244,10 +457,23 @@ function injectUI() {
   overlay.innerHTML = `
     <div class="speeder-modal">
       <div class="speeder-modal-header">
-        <h3>⚙️ Configurações de Atalhos</h3>
+        <h3>⚙️ Configurações</h3>
         <button class="speeder-close-btn" id="speeder-close-settings">✕</button>
       </div>
       <div class="speeder-modal-body">
+        
+        <div class="speeder-form-box">
+          <strong style="font-size: 13px;">Posição da barra na tela (ou arraste pelo topo)</strong>
+          <div class="speeder-pos-grid">
+            <button class="speeder-pos-btn" data-pos="top-left">↖ Superior Esquerdo</button>
+            <button class="speeder-pos-btn" data-pos="top-center">⬆ Superior Centralizado</button>
+            <button class="speeder-pos-btn" data-pos="top-right">↗ Superior Direito</button>
+            <button class="speeder-pos-btn" data-pos="bottom-left">↙ Inferior Esquerdo</button>
+            <button class="speeder-pos-btn" data-pos="bottom-center">⬇ Inferior Centralizado</button>
+            <button class="speeder-pos-btn" data-pos="bottom-right">↘ Inferior Direito</button>
+          </div>
+        </div>
+
         <div class="speeder-form-box">
           <strong id="speeder-form-title" style="font-size: 13px;">Adicionar novo atalho</strong>
           <div class="speeder-form-row">
@@ -273,6 +499,22 @@ function injectUI() {
     </div>
   `;
   document.body.appendChild(overlay);
+
+  // Eventos de Posições Pré-setadas
+  overlay.querySelectorAll(".speeder-pos-btn").forEach((btn) => {
+    btn.onclick = () => {
+      const chosenPos = btn.getAttribute("data-pos");
+      config.position = {
+        mode: "preset",
+        preset: chosenPos,
+        left: null,
+        top: null
+      };
+      saveConfig();
+      applyPanelTransformAndPosition();
+      updatePresetButtonsUI();
+    };
+  });
 
   // Eventos do Modal
   document.getElementById("speeder-close-settings").onclick = closeSettingsModal;
@@ -320,16 +562,16 @@ function injectUI() {
   };
 
   document.getElementById("speeder-reset-defaults").onclick = () => {
-    if (confirm("Deseja restaurar todos os atalhos e botões para o padrão original?")) {
+    if (confirm("Deseja restaurar atalhos, botões, posição e tamanho para o padrão original?")) {
       config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       saveConfig();
       renderPresets();
+      applyPanelTransformAndPosition();
+      updatePresetButtonsUI();
       resetShortcutForm();
       renderShortcutsList();
     }
   };
-
-  renderPresets();
 }
 
 /* ---------------- ESCUTA DE TECLAS ---------------- */
@@ -338,7 +580,6 @@ document.addEventListener("keydown", (e) => {
   const tag = e.target.tagName.toLowerCase();
   if (tag === "input" || tag === "textarea" || e.target.isContentEditable) return;
 
-  // Não dispara atalhos enquanto a tela de configurações estiver aberta
   const overlay = document.getElementById("speeder-settings-overlay");
   if (overlay && overlay.style.display === "flex") return;
 
@@ -367,7 +608,12 @@ document.addEventListener("keydown", (e) => {
 
 chrome.storage.local.get(["speederConfigV2"], (res) => {
   if (res.speederConfigV2) {
-    config = res.speederConfigV2;
+    config = {
+      ...DEFAULT_CONFIG,
+      ...res.speederConfigV2,
+      position: res.speederConfigV2.position || DEFAULT_CONFIG.position,
+      scale: res.speederConfigV2.scale || 1.0
+    };
   }
   injectUI();
 });
