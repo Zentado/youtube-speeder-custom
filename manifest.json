@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Speeder Custom (REA)",
+  "version": "1.0",
+  "description": "Controlador de velocidade do YouTube com presets e atalhos personalizados.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}
