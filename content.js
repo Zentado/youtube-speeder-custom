@@ -21,14 +21,23 @@ const DEFAULT_CONFIG = {
 let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 let editingIndex = null;
 
+// Estado para alternância (toggle) dos atalhos de velocidade
+let activeToggleKey = null;
+let previousSpeedBeforeToggle = 1.0;
+
 function getVideo() {
   return document.querySelector("video");
 }
 
-function setSpeed(rate) {
+function setSpeed(rate, fromToggleShortcut = false) {
   const video = getVideo();
   const clamped = Math.min(16, Math.max(0.1, parseFloat(rate)));
   if (video) video.playbackRate = clamped;
+
+  // Se a velocidade foi alterada manualmente (botão, slider, D/S), limpa o estado de toggle
+  if (!fromToggleShortcut) {
+    activeToggleKey = null;
+  }
 
   const label = document.getElementById("speeder-current");
   const slider = document.getElementById("speeder-slider");
@@ -41,7 +50,7 @@ function saveConfig() {
 }
 
 function getActionDescription(item) {
-  if (item.action === "set") return `Pula direto para ${Number(item.value).toFixed(2)}x`;
+  if (item.action === "set") return `Alterna para ${Number(item.value).toFixed(2)}x (2º toque volta ao anterior)`;
   if (item.action === "inc") return `Aumenta a velocidade em +${item.value}x`;
   if (item.action === "dec") return `Diminui a velocidade em -${item.value}x`;
   if (item.action === "toggle") return `Mostra ou oculta a barra flutuante`;
@@ -192,7 +201,6 @@ function makePanelResizable(panel, handle) {
     startY = e.clientY;
     startScale = config.scale || 1.0;
 
-    // Fixa o canto superior esquerdo atual durante o movimento diagonal
     const rect = panel.getBoundingClientRect();
     anchorLeft = rect.left;
     anchorTop = rect.top;
@@ -216,11 +224,9 @@ function makePanelResizable(panel, handle) {
     const baseW = panel.offsetWidth;
     const baseH = panel.offsetHeight;
 
-    // Calcula a variação proporcional na diagonal
     const scaleDelta = ((dx / baseW) + (dy / baseH)) / 2;
     let newScale = Math.min(2.0, Math.max(0.6, startScale + scaleDelta));
 
-    // Limita para não ultrapassar a borda direita/inferior da janela
     const maxScaleW = (window.innerWidth - anchorLeft) / baseW;
     const maxScaleH = (window.innerHeight - anchorTop) / baseH;
     newScale = Math.min(newScale, maxScaleW, maxScaleH);
@@ -234,7 +240,6 @@ function makePanelResizable(panel, handle) {
     if (!isResizing) return;
     isResizing = false;
 
-    // Se estava em posição pré-setada, reaplica o ancoramento com a nova escala; se era custom, salva o canto atual
     if (config.position?.mode === "custom") {
       config.position.left = Math.round(anchorLeft);
       config.position.top = Math.round(anchorTop);
@@ -415,7 +420,6 @@ function closeSettingsModal() {
 function injectUI() {
   if (document.getElementById("speeder-panel")) return;
 
-  // 1. Barra flutuante
   const panel = document.createElement("div");
   panel.id = "speeder-panel";
   panel.innerHTML = `
@@ -446,12 +450,10 @@ function injectUI() {
   document.getElementById("speeder-open-settings").onclick = openSettingsModal;
   document.getElementById("speeder-slider").addEventListener("input", (e) => setSpeed(e.target.value));
 
-  // 2. Menu de contexto (botão direito)
   const ctxMenu = document.createElement("div");
   ctxMenu.id = "speeder-context-menu";
   document.body.appendChild(ctxMenu);
 
-  // 3. Modal de Configurações
   const overlay = document.createElement("div");
   overlay.id = "speeder-settings-overlay";
   overlay.innerHTML = `
@@ -479,7 +481,7 @@ function injectUI() {
           <div class="speeder-form-row">
             <input type="text" id="speeder-inp-key" class="speeder-input speeder-input-key" maxlength="1" placeholder="Tecla">
             <select id="speeder-inp-action" class="speeder-select">
-              <option value="set">Definir velocidade fixa (ex: 3.0x)</option>
+              <option value="set">Alternar velocidade fixa (ex: 8.0x)</option>
               <option value="inc">Aumentar velocidade (+x)</option>
               <option value="dec">Diminuir velocidade (-x)</option>
               <option value="toggle">Mostrar / Ocultar barra</option>
@@ -500,7 +502,6 @@ function injectUI() {
   `;
   document.body.appendChild(overlay);
 
-  // Eventos de Posições Pré-setadas
   overlay.querySelectorAll(".speeder-pos-btn").forEach((btn) => {
     btn.onclick = () => {
       const chosenPos = btn.getAttribute("data-pos");
@@ -516,7 +517,6 @@ function injectUI() {
     };
   });
 
-  // Eventos do Modal
   document.getElementById("speeder-close-settings").onclick = closeSettingsModal;
   document.getElementById("speeder-done-settings").onclick = closeSettingsModal;
   overlay.onclick = (e) => {
@@ -564,6 +564,7 @@ function injectUI() {
   document.getElementById("speeder-reset-defaults").onclick = () => {
     if (confirm("Deseja restaurar atalhos, botões, posição e tamanho para o padrão original?")) {
       config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      activeToggleKey = null;
       saveConfig();
       renderPresets();
       applyPanelTransformAndPosition();
@@ -574,7 +575,7 @@ function injectUI() {
   };
 }
 
-/* ---------------- ESCUTA DE TECLAS ---------------- */
+/* ---------------- ESCUTA DE TECLAS (COM ALTERNÂNCIA/TOGGLE) ---------------- */
 
 document.addEventListener("keydown", (e) => {
   const tag = e.target.tagName.toLowerCase();
@@ -593,7 +594,20 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
 
   if (shortcut.action === "set") {
-    setSpeed(shortcut.value);
+    const targetSpeed = Number(shortcut.value);
+
+    // Se apertar a mesma tecla que já está ativada e o vídeo ainda está nessa velocidade, restaura a anterior
+    if (activeToggleKey === key && Math.abs(video.playbackRate - targetSpeed) < 0.01) {
+      setSpeed(previousSpeedBeforeToggle, true);
+      activeToggleKey = null;
+    } else {
+      // Se nenhum toggle estava ativo antes, guarda a velocidade atual como retorno
+      if (activeToggleKey === null) {
+        previousSpeedBeforeToggle = video.playbackRate;
+      }
+      activeToggleKey = key;
+      setSpeed(targetSpeed, true);
+    }
   } else if (shortcut.action === "inc") {
     setSpeed(video.playbackRate + shortcut.value);
   } else if (shortcut.action === "dec") {
