@@ -1,3 +1,4 @@
+![Logo](icon.png)
 # YouTube Speeder Custom
 
 **🌍 Select your language / Selecione seu idioma:**  
