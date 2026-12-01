@@ -1,4 +1,8 @@
-![Logo](icon.png)
+<p align="center">
+  <img src="icon.png" alt="YouTube Speeder Custom Logo" width="120" />
+</p>
+
+<h1 align="center">YouTube Speeder Custom</h1>
 # YouTube Speeder Custom
 
 **🌍 Select your language / Selecione seu idioma:**  
