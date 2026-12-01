@@ -1,9 +1,10 @@
 # YouTube Speeder Custom
 
-Extensão leve e personalizável para **Brave** e navegadores baseados em Chromium que adiciona um painel flutuante totalmente configurável e atalhos de teclado dedicados para controlar a velocidade de reprodução de vídeos no YouTube (de `0.1x` até `16x`).
+Extensão leve e personalizável para **Brave** e navegadores baseados em Chromium que adiciona um painel flutuante totalmente configurável e atalhos de teclado inteligentes para controlar a velocidade de reprodução de vídeos no YouTube (de `0.1x` até `16x`).
 
 ## ✨ Funcionalidades
 
+* **Atalhos com Alternância Inteligente (Toggle):** Pressione uma tecla de velocidade fixa (como `Z` para `8.00x` ou `A` para `3.00x`) para ativá-la na hora e pressione a **mesma tecla novamente** para retornar exatamente à velocidade anterior em que o vídeo estava.
 * **Barra flutuante interativa:** Controle deslizante (slider) de `0.1x` a `16x` combinado com botões de acesso rápido.
 * **Botões personalizáveis:**
   * Clique em qualquer botão numérico para aplicar a velocidade na hora.
@@ -22,10 +23,10 @@ Os atalhos funcionam apenas enquanto você assiste ao vídeo (não interferem ao
 
 | Tecla | Ação |
 | :--- | :--- |
-| **`A`** | Pula diretamente para **`3.00x`** |
-| **`Z`** | Pula diretamente para **`8.00x`** |
-| **`Q`** | Pula diretamente para **`1.75x`** |
-| **`R`** | Reseta a velocidade para o padrão (**`1.00x`**) |
+| **`A`** | Alterna para **`3.00x`** (2º toque volta à velocidade anterior) |
+| **`Z`** | Alterna para **`8.00x`** (2º toque volta à velocidade anterior) |
+| **`Q`** | Alterna para **`1.75x`** (2º toque volta à velocidade anterior) |
+| **`R`** | Alterna para **`1.00x`** (2º toque volta à velocidade anterior) |
 | **`D`** | Aumenta a velocidade em **`+0.25x`** |
 | **`S`** | Diminui a velocidade em **`-0.25x`** |
 | **`V`** | Mostra ou oculta o painel flutuante na tela |
