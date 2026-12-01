@@ -10,24 +10,33 @@ const TRANSLATIONS = {
     ctxRemove: "Remove value",
     ctxSettings: "Settings",
     modalTitle: "⚙️ Settings",
-    langLabel: "Interface language",
-    posLabel: "Bar position on screen (or drag by the top)",
+    langLabel: "Language",
+    appearanceLabel: "Appearance",
+    transparentModeLabel: "Transparent Mode",
+    bgColorLabel: "Menu color",
+    btnColorLabel: "Buttons color",
+    rgbPlaceholder: "255, 0, 0 or #FF0000",
+    eyedropperBtn: "Eyedropper",
+    eyedropperUnsupported: "Eyedropper is not supported in this browser.",
+    opacityLabel: "Menu Opacity",
+    btnOpacityLabel: "Buttons Opacity",
+    posLabel: "Position",
     posTopLeft: "↖ Top Left",
     posTopCenter: "⬆ Top Center",
     posTopRight: "↗ Top Right",
     posBottomLeft: "↙ Bottom Left",
     posBottomCenter: "⬇ Bottom Center",
     posBottomRight: "↘ Bottom Right",
-    addShortcutTitle: "Add new shortcut",
-    editShortcutTitle: "Editing key",
+    addShortcutTitle: "New Shortcut",
+    editShortcutTitle: "Editing Key",
     keyPlaceholder: "Key",
-    actionSet: "Toggle fixed speed (e.g. 8.0x)",
-    actionInc: "Increase speed (+x)",
-    actionDec: "Decrease speed (-x)",
+    actionSet: "Toggle speed (e.g. 8.0x)",
+    actionInc: "Increase (+x)",
+    actionDec: "Decrease (-x)",
     actionToggle: "Show / Hide bar",
     saveShortcutBtn: "Save Shortcut",
     updateShortcutBtn: "Update Shortcut",
-    activeShortcutsLabel: "Active shortcuts:",
+    activeShortcutsLabel: "Active Shortcuts",
     editBtn: "Edit",
     removeBtn: "Remove",
     resetDefaultsBtn: "Restore Defaults",
@@ -38,7 +47,7 @@ const TRANSLATIONS = {
     descToggle: "Shows or hides the floating bar",
     alertEmptyKey: "Please enter a key for the shortcut.",
     alertInvalidVal: "Please enter a valid value between 0.05 and 16.",
-    confirmReset: "Restore shortcuts, buttons, position, and size to defaults?"
+    confirmReset: "Restore all settings to default?"
   },
   pt: {
     langName: "🇧🇷 Português",
@@ -51,24 +60,33 @@ const TRANSLATIONS = {
     ctxRemove: "Remover valor",
     ctxSettings: "Configurações",
     modalTitle: "⚙️ Configurações",
-    langLabel: "Idioma da interface",
-    posLabel: "Posição da barra na tela (ou arraste pelo topo)",
-    posTopLeft: "↖ Superior Esquerdo",
-    posTopCenter: "⬆ Superior Centralizado",
-    posTopRight: "↗ Superior Direito",
-    posBottomLeft: "↙ Inferior Esquerdo",
-    posBottomCenter: "⬇ Inferior Centralizado",
-    posBottomRight: "↘ Inferior Direito",
-    addShortcutTitle: "Adicionar novo atalho",
-    editShortcutTitle: "Editando tecla",
+    langLabel: "Idioma",
+    appearanceLabel: "Aparência",
+    transparentModeLabel: "Modo Transparente",
+    bgColorLabel: "Cor do menu",
+    btnColorLabel: "Cor dos botões",
+    rgbPlaceholder: "255, 0, 0 ou #FF0000",
+    eyedropperBtn: "Conta-gotas",
+    eyedropperUnsupported: "O conta-gotas não é suportado neste navegador.",
+    opacityLabel: "Opacidade do Menu",
+    btnOpacityLabel: "Opacidade dos Botões",
+    posLabel: "Posição",
+    posTopLeft: "↖ Sup. Esquerdo",
+    posTopCenter: "⬆ Sup. Centro",
+    posTopRight: "↗ Sup. Direito",
+    posBottomLeft: "↙ Inf. Esquerdo",
+    posBottomCenter: "⬇ Inf. Centro",
+    posBottomRight: "↘ Inf. Direito",
+    addShortcutTitle: "Novo Atalho",
+    editShortcutTitle: "Editando Tecla",
     keyPlaceholder: "Tecla",
-    actionSet: "Alternar velocidade fixa (ex: 8.0x)",
-    actionInc: "Aumentar velocidade (+x)",
-    actionDec: "Diminuir velocidade (-x)",
+    actionSet: "Alternar velocidade (ex: 8.0x)",
+    actionInc: "Aumentar (+x)",
+    actionDec: "Diminuir (-x)",
     actionToggle: "Mostrar / Ocultar barra",
     saveShortcutBtn: "Salvar Atalho",
     updateShortcutBtn: "Atualizar Atalho",
-    activeShortcutsLabel: "Atalhos ativos:",
+    activeShortcutsLabel: "Atalhos Ativos",
     editBtn: "Editar",
     removeBtn: "Remover",
     resetDefaultsBtn: "Restaurar Padrões",
@@ -79,7 +97,7 @@ const TRANSLATIONS = {
     descToggle: "Mostra ou oculta a barra flutuante",
     alertEmptyKey: "Digite uma tecla para o atalho.",
     alertInvalidVal: "Digite um valor válido entre 0.05 e 16.",
-    confirmReset: "Deseja restaurar atalhos, botões, posição e tamanho para o padrão original?"
+    confirmReset: "Restaurar todas as configurações para o padrão?"
   },
   zh: {
     langName: "🇨🇳 中文 (简体)",
@@ -92,27 +110,36 @@ const TRANSLATIONS = {
     ctxRemove: "删除数值",
     ctxSettings: "设置",
     modalTitle: "⚙️ 设置",
-    langLabel: "界面语言",
-    posLabel: "屏幕位置（或拖动顶部移动）",
+    langLabel: "语言",
+    appearanceLabel: "外观",
+    transparentModeLabel: "透明模式",
+    bgColorLabel: "菜单颜色",
+    btnColorLabel: "按钮颜色",
+    rgbPlaceholder: "255, 0, 0 或 #FF0000",
+    eyedropperBtn: "取色器",
+    eyedropperUnsupported: "当前浏览器不支持取色器功能。",
+    opacityLabel: "菜单不透明度",
+    btnOpacityLabel: "按钮不透明度",
+    posLabel: "位置",
     posTopLeft: "↖ 左上角",
     posTopCenter: "⬆ 顶部居中",
     posTopRight: "↗ 右上角",
     posBottomLeft: "↙ 左下角",
     posBottomCenter: "⬇ 底部居中",
     posBottomRight: "↘ 右下角",
-    addShortcutTitle: "添加新快捷键",
-    editShortcutTitle: "正在编辑按键",
+    addShortcutTitle: "新快捷键",
+    editShortcutTitle: "编辑按键",
     keyPlaceholder: "按键",
-    actionSet: "切换固定速度（例如 8.0x）",
-    actionInc: "增加速度 (+x)",
-    actionDec: "减少速度 (-x)",
-    actionToggle: "显示 / 隐藏控制栏",
+    actionSet: "切换速度 (如 8.0x)",
+    actionInc: "增加 (+x)",
+    actionDec: "减少 (-x)",
+    actionToggle: "显示 / 隐藏栏",
     saveShortcutBtn: "保存快捷键",
     updateShortcutBtn: "更新快捷键",
-    activeShortcutsLabel: "当前快捷键：",
+    activeShortcutsLabel: "当前快捷键",
     editBtn: "编辑",
     removeBtn: "删除",
-    resetDefaultsBtn: "恢复默认设置",
+    resetDefaultsBtn: "恢复默认",
     doneBtn: "完成",
     descSet: "切换至 {val}x（再次按下恢复原速）",
     descInc: "速度增加 +{val}x",
@@ -120,7 +147,7 @@ const TRANSLATIONS = {
     descToggle: "显示或隐藏悬浮栏",
     alertEmptyKey: "请输入快捷键按键。",
     alertInvalidVal: "请输入 0.05 到 16 之间的有效数值。",
-    confirmReset: "确定要将快捷键、按钮、位置和大小恢复为默认值吗？"
+    confirmReset: "确定要将所有设置恢复为默认值吗？"
   },
   hi: {
     langName: "🇮🇳 हिन्दी",
@@ -133,27 +160,36 @@ const TRANSLATIONS = {
     ctxRemove: "मान हटाएँ",
     ctxSettings: "सेटिंग्स",
     modalTitle: "⚙️ सेटिंग्स",
-    langLabel: "इंटरफ़ेस भाषा",
-    posLabel: "स्क्रीन पर बार की स्थिति (या ऊपर से ड्रैग करें)",
+    langLabel: "भाषा",
+    appearanceLabel: "दिखावट",
+    transparentModeLabel: "पारदर्शी मोड",
+    bgColorLabel: "मेनू का रंग",
+    btnColorLabel: "बटन का रंग",
+    rgbPlaceholder: "255, 0, 0 या #FF0000",
+    eyedropperBtn: "आईड्रॉपर",
+    eyedropperUnsupported: "इस ब्राउज़र में आईड्रॉपर समर्थित नहीं है।",
+    opacityLabel: "मेनू अपारदर्शिता",
+    btnOpacityLabel: "बटन अपारदर्शिता",
+    posLabel: "स्थिति",
     posTopLeft: "↖ ऊपर बाएँ",
-    posTopCenter: "⬆ ऊपर बीच में",
+    posTopCenter: "⬆ ऊपर मध्य",
     posTopRight: "↗ ऊपर दाएँ",
     posBottomLeft: "↙ नीचे बाएँ",
-    posBottomCenter: "⬇ नीचे बीच में",
+    posBottomCenter: "⬇ नीचे मध्य",
     posBottomRight: "↘ नीचे दाएँ",
-    addShortcutTitle: "नया शॉर्टकट जोड़ें",
-    editShortcutTitle: "कुंजी संपादित हो रही है",
+    addShortcutTitle: "नया शॉर्टकट",
+    editShortcutTitle: "कुंजी संपादन",
     keyPlaceholder: "कुंजी",
-    actionSet: "निश्चित गति टॉगल करें (जैसे 8.0x)",
-    actionInc: "गति बढ़ाएँ (+x)",
-    actionDec: "गति घटाएँ (-x)",
+    actionSet: "गति टॉगल करें (जैसे 8.0x)",
+    actionInc: "बढ़ाएँ (+x)",
+    actionDec: "घटाएँ (-x)",
     actionToggle: "बार दिखाएँ / छिपाएँ",
     saveShortcutBtn: "शॉर्टकट सहेजें",
     updateShortcutBtn: "शॉर्टकट अपडेट करें",
-    activeShortcutsLabel: "सक्रिय शॉर्टकट:",
-    editBtn: "संपादित करें",
+    activeShortcutsLabel: "सक्रिय शॉर्टकट",
+    editBtn: "संपादित",
     removeBtn: "हटाएँ",
-    resetDefaultsBtn: "डिफ़ॉल्ट रीसेट करें",
+    resetDefaultsBtn: "डिफ़ॉल्ट रीसेट",
     doneBtn: "पूर्ण",
     descSet: "{val}x पर टॉगल करें (दूसरी बार दबाने पर पिछली गति)",
     descInc: "गति +{val}x बढ़ाएँ",
@@ -161,7 +197,7 @@ const TRANSLATIONS = {
     descToggle: "फ्लोटिंग बार दिखाएँ या छिपाएँ",
     alertEmptyKey: "कृपया शॉर्टकट के लिए एक कुंजी दर्ज करें।",
     alertInvalidVal: "कृपया 0.05 और 16 के बीच एक मान्य मान दर्ज करें।",
-    confirmReset: "क्या आप शॉर्टकट, बटन, स्थिति और आकार को डिफ़ॉल्ट पर रीसेट करना चाहते हैं?"
+    confirmReset: "क्या आप सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करना चाहते हैं?"
   },
   es: {
     langName: "🇪🇸 Español",
@@ -174,27 +210,36 @@ const TRANSLATIONS = {
     ctxRemove: "Eliminar valor",
     ctxSettings: "Configuración",
     modalTitle: "⚙️ Configuración",
-    langLabel: "Idioma de la interfaz",
-    posLabel: "Posición de la barra (o arrastra desde arriba)",
-    posTopLeft: "↖ Superior Izquierda",
-    posTopCenter: "⬆ Superior Centrada",
-    posTopRight: "↗ Superior Derecha",
-    posBottomLeft: "↙ Inferior Izquierda",
-    posBottomCenter: "⬇ Inferior Centrada",
-    posBottomRight: "↘ Inferior Derecha",
-    addShortcutTitle: "Añadir nuevo atajo",
-    editShortcutTitle: "Editando tecla",
+    langLabel: "Idioma",
+    appearanceLabel: "Apariencia",
+    transparentModeLabel: "Modo Transparente",
+    bgColorLabel: "Color del menú",
+    btnColorLabel: "Color de botones",
+    rgbPlaceholder: "255, 0, 0 o #FF0000",
+    eyedropperBtn: "Cuentagotas",
+    eyedropperUnsupported: "El cuentagotas no es compatible con este navegador.",
+    opacityLabel: "Opacidad del Menú",
+    btnOpacityLabel: "Opacidad de Botones",
+    posLabel: "Posición",
+    posTopLeft: "↖ Sup. Izquierda",
+    posTopCenter: "⬆ Sup. Centro",
+    posTopRight: "↗ Sup. Derecha",
+    posBottomLeft: "↙ Inf. Izquierda",
+    posBottomCenter: "⬇ Inf. Centro",
+    posBottomRight: "↘ Inf. Derecha",
+    addShortcutTitle: "Nuevo Atajo",
+    editShortcutTitle: "Editando Tecla",
     keyPlaceholder: "Tecla",
-    actionSet: "Alternar velocidad fija (ej. 8.0x)",
-    actionInc: "Aumentar velocidad (+x)",
-    actionDec: "Disminuir velocidad (-x)",
+    actionSet: "Alternar velocidad (ej. 8.0x)",
+    actionInc: "Aumentar (+x)",
+    actionDec: "Disminuir (-x)",
     actionToggle: "Mostrar / Ocultar barra",
     saveShortcutBtn: "Guardar Atajo",
     updateShortcutBtn: "Actualizar Atajo",
-    activeShortcutsLabel: "Atajos activos:",
+    activeShortcutsLabel: "Atajos Activos",
     editBtn: "Editar",
     removeBtn: "Eliminar",
-    resetDefaultsBtn: "Restaurar Valores",
+    resetDefaultsBtn: "Restaurar",
     doneBtn: "Listo",
     descSet: "Alterna a {val}x (2º toque vuelve a la anterior)",
     descInc: "Aumenta la velocidad en +{val}x",
@@ -202,7 +247,7 @@ const TRANSLATIONS = {
     descToggle: "Muestra u oculta la barra flotante",
     alertEmptyKey: "Introduce una tecla para el atajo.",
     alertInvalidVal: "Introduce un valor válido entre 0.05 y 16.",
-    confirmReset: "¿Restaurar atajos, botones, posición y tamaño predeterminados?"
+    confirmReset: "¿Restaurar todos los valores predeterminados?"
   },
   fr: {
     langName: "🇫🇷 Français",
@@ -215,24 +260,33 @@ const TRANSLATIONS = {
     ctxRemove: "Supprimer la valeur",
     ctxSettings: "Paramètres",
     modalTitle: "⚙️ Paramètres",
-    langLabel: "Langue de l'interface",
-    posLabel: "Position de la barre (ou glissez par le haut)",
+    langLabel: "Langue",
+    appearanceLabel: "Apparence",
+    transparentModeLabel: "Mode Transparent",
+    bgColorLabel: "Couleur du menu",
+    btnColorLabel: "Couleur des boutons",
+    rgbPlaceholder: "255, 0, 0 ou #FF0000",
+    eyedropperBtn: "Pipette",
+    eyedropperUnsupported: "La pipette n'est pas prise en charge par ce navigateur.",
+    opacityLabel: "Opacité du Menu",
+    btnOpacityLabel: "Opacité des Boutons",
+    posLabel: "Position",
     posTopLeft: "↖ Haut Gauche",
     posTopCenter: "⬆ Haut Centre",
     posTopRight: "↗ Haut Droite",
     posBottomLeft: "↙ Bas Gauche",
     posBottomCenter: "⬇ Bas Centre",
     posBottomRight: "↘ Bas Droite",
-    addShortcutTitle: "Ajouter un raccourci",
-    editShortcutTitle: "Modification de la touche",
+    addShortcutTitle: "Nouveau Raccourci",
+    editShortcutTitle: "Édition Touche",
     keyPlaceholder: "Touche",
-    actionSet: "Basculer vitesse fixe (ex. 8.0x)",
-    actionInc: "Augmenter la vitesse (+x)",
-    actionDec: "Diminuer la vitesse (-x)",
-    actionToggle: "Afficher / Masquer la barre",
+    actionSet: "Basculer vitesse (ex. 8.0x)",
+    actionInc: "Augmenter (+x)",
+    actionDec: "Diminuer (-x)",
+    actionToggle: "Afficher / Masquer",
     saveShortcutBtn: "Enregistrer",
     updateShortcutBtn: "Mettre à jour",
-    activeShortcutsLabel: "Raccourcis actifs :",
+    activeShortcutsLabel: "Raccourcis Actifs",
     editBtn: "Modifier",
     removeBtn: "Supprimer",
     resetDefaultsBtn: "Réinitialiser",
@@ -243,7 +297,7 @@ const TRANSLATIONS = {
     descToggle: "Affiche ou masque la barre flottante",
     alertEmptyKey: "Veuillez saisir une touche pour le raccourci.",
     alertInvalidVal: "Veuillez saisir une valeur valide entre 0.05 et 16.",
-    confirmReset: "Restaurer les raccourcis, boutons, position et taille par défaut ?"
+    confirmReset: "Restaurer tous les paramètres par défaut ?"
   },
   ar: {
     langName: "🇸🇦 العربية",
@@ -256,27 +310,36 @@ const TRANSLATIONS = {
     ctxRemove: "حذف القيمة",
     ctxSettings: "الإعدادات",
     modalTitle: "⚙️ الإعدادات",
-    langLabel: "لغة الواجهة",
-    posLabel: "موقع الشريط على الشاشة (أو اسحبه من الأعلى)",
+    langLabel: "اللغة",
+    appearanceLabel: "المظهر",
+    transparentModeLabel: "الوضع الشفاف",
+    bgColorLabel: "لون القائمة",
+    btnColorLabel: "لون الأزرار",
+    rgbPlaceholder: "255, 0, 0 أو #FF0000",
+    eyedropperBtn: "القطارة",
+    eyedropperUnsupported: "القطارة غير مدعومة في هذا المتصفح.",
+    opacityLabel: "شفافية القائمة",
+    btnOpacityLabel: "شفافية الأزرار",
+    posLabel: "الموقع",
     posTopLeft: "↖ أعلى اليسار",
     posTopCenter: "⬆ أعلى الوسط",
     posTopRight: "↗ أعلى اليمين",
     posBottomLeft: "↙ أسفل اليسار",
     posBottomCenter: "⬇ أسفل الوسط",
     posBottomRight: "↘ أسفل اليمين",
-    addShortcutTitle: "إضافة اختصار جديد",
+    addShortcutTitle: "اختصار جديد",
     editShortcutTitle: "تعديل المفتاح",
     keyPlaceholder: "مفتاح",
-    actionSet: "تبديل سرعة ثابتة (مثل 8.0x)",
-    actionInc: "زيادة السرعة (+x)",
-    actionDec: "تقليل السرعة (-x)",
-    actionToggle: "إظهار / إخفاء الشريط",
+    actionSet: "تبديل السرعة (مثل 8.0x)",
+    actionInc: "زيادة (+x)",
+    actionDec: "تقليل (-x)",
+    actionToggle: "إظهار / إخفاء",
     saveShortcutBtn: "حفظ الاختصار",
     updateShortcutBtn: "تحديث الاختصار",
-    activeShortcutsLabel: "الاختصارات النشطة:",
+    activeShortcutsLabel: "الاختصارات النشطة",
     editBtn: "تعديل",
     removeBtn: "حذف",
-    resetDefaultsBtn: "استعادة الافتراضي",
+    resetDefaultsBtn: "استعادة",
     doneBtn: "تم",
     descSet: "تبديل إلى {val}x (الضغطة الثانية تعيد السرعة السابقة)",
     descInc: "زيادة السرعة بمقدار +{val}x",
@@ -284,7 +347,7 @@ const TRANSLATIONS = {
     descToggle: "إظهار أو إخفاء الشريط العائم",
     alertEmptyKey: "يرجى إدخال مفتاح للاختصار.",
     alertInvalidVal: "يرجى إدخال قيمة صالحة بين 0.05 و 16.",
-    confirmReset: "هل تريد استعادة الاختصارات والأزرار والموقع والحجم الافتراضي؟"
+    confirmReset: "هل تريد استعادة جميع الإعدادات الافتراضية؟"
   },
   bn: {
     langName: "🇧🇩 বাংলা",
@@ -297,27 +360,36 @@ const TRANSLATIONS = {
     ctxRemove: "মান মুছুন",
     ctxSettings: "সেটিংস",
     modalTitle: "⚙️ সেটিংস",
-    langLabel: "ইন্টারফেস ভাষা",
-    posLabel: "স্ক্রিনে বারের অবস্থান (অথবা উপর থেকে টানুন)",
+    langLabel: "ভাষা",
+    appearanceLabel: "চেহারা",
+    transparentModeLabel: "স্বচ্ছ মোড",
+    bgColorLabel: "মেনুর রঙ",
+    btnColorLabel: "বাটনের রঙ",
+    rgbPlaceholder: "255, 0, 0 বা #FF0000",
+    eyedropperBtn: "আইড্রপার",
+    eyedropperUnsupported: "এই ব্রাউজারে আইড্রপার সমর্থিত নয়।",
+    opacityLabel: "মেনু স্বচ্ছতা",
+    btnOpacityLabel: "বাটন স্বচ্ছতা",
+    posLabel: "অবস্থান",
     posTopLeft: "↖ উপরে বামে",
     posTopCenter: "⬆ উপরে মাঝে",
     posTopRight: "↗ উপরে ডানে",
     posBottomLeft: "↙ নিচে বামে",
     posBottomCenter: "⬇ নিচে মাঝে",
     posBottomRight: "↘ নিচে ডানে",
-    addShortcutTitle: "নতুন শর্টকাট যোগ করুন",
-    editShortcutTitle: "কী সম্পাদনা করা হচ্ছে",
+    addShortcutTitle: "নতুন শর্টকাট",
+    editShortcutTitle: "কী সম্পাদনা",
     keyPlaceholder: "কী",
-    actionSet: "নির্দিষ্ট গতি টগল করুন (যেমন 8.0x)",
-    actionInc: "গতি বাড়ান (+x)",
-    actionDec: "গতি কমান (-x)",
-    actionToggle: "বার দেখান / লুকান",
-    saveShortcutBtn: "শর্টকাট সংরক্ষণ",
-    updateShortcutBtn: "শর্টকাট আপডেট",
-    activeShortcutsLabel: "সক্রিয় শর্টকাট:",
+    actionSet: "গতি টগল (যেমন 8.0x)",
+    actionInc: "বাড়ান (+x)",
+    actionDec: "কমান (-x)",
+    actionToggle: "দেখান / লুকান",
+    saveShortcutBtn: "সংরক্ষণ",
+    updateShortcutBtn: "আপডেট",
+    activeShortcutsLabel: "সক্রিয় শর্টকাট",
     editBtn: "সম্পাদনা",
     removeBtn: "মুছুন",
-    resetDefaultsBtn: "ডিফল্ট পুনরুদ্ধার",
+    resetDefaultsBtn: "ডিফল্ট",
     doneBtn: "সম্পন্ন",
     descSet: "{val}x-এ টগল করে (২য় চাপে আগের গতিতে ফিরে যায়)",
     descInc: "গতি +{val}x বাড়ায়",
@@ -325,7 +397,7 @@ const TRANSLATIONS = {
     descToggle: "ফ্লোটিং বার দেখায় বা লুকায়",
     alertEmptyKey: "অনুগ্রহ করে শর্টকাটের জন্য একটি কী লিখুন।",
     alertInvalidVal: "অনুগ্রহ করে 0.05 থেকে 16 এর মধ্যে একটি সঠিক মান লিখুন।",
-    confirmReset: "আপনি কি শর্টকাট, বাটন, অবস্থান এবং আকার ডিফল্টে ফিরিয়ে আনতে চান?"
+    confirmReset: "আপনি কি সব সেটিংস ডিফল্টে ফিরিয়ে আনতে চান?"
   },
   ru: {
     langName: "🇷🇺 Русский",
@@ -338,27 +410,36 @@ const TRANSLATIONS = {
     ctxRemove: "Удалить значение",
     ctxSettings: "Настройки",
     modalTitle: "⚙️ Настройки",
-    langLabel: "Язык интерфейса",
-    posLabel: "Позиция панели (или перетащите за верх)",
-    posTopLeft: "↖ Сверху слева",
-    posTopCenter: "⬆ Сверху по центру",
-    posTopRight: "↗ Сверху справа",
-    posBottomLeft: "↙ Снизу слева",
-    posBottomCenter: "⬇ Снизу по центру",
-    posBottomRight: "↘ Снизу справа",
-    addShortcutTitle: "Добавить горячую клавишу",
-    editShortcutTitle: "Редактирование клавиши",
+    langLabel: "Язык",
+    appearanceLabel: "Внешний вид",
+    transparentModeLabel: "Прозрачный режим",
+    bgColorLabel: "Цвет меню",
+    btnColorLabel: "Цвет кнопок",
+    rgbPlaceholder: "255, 0, 0 или #FF0000",
+    eyedropperBtn: "Пипетка",
+    eyedropperUnsupported: "Пипетка не поддерживается в этом браузере.",
+    opacityLabel: "Прозрачность меню",
+    btnOpacityLabel: "Прозрачность кнопок",
+    posLabel: "Позиция",
+    posTopLeft: "↖ Верх Лево",
+    posTopCenter: "⬆ Верх Центр",
+    posTopRight: "↗ Верх Право",
+    posBottomLeft: "↙ Низ Лево",
+    posBottomCenter: "⬇ Низ Центр",
+    posBottomRight: "↘ Низ Право",
+    addShortcutTitle: "Новый ярлык",
+    editShortcutTitle: "Изменение клавиши",
     keyPlaceholder: "Клавиша",
-    actionSet: "Переключить скорость (напр. 8.0x)",
-    actionInc: "Увеличить скорость (+x)",
-    actionDec: "Уменьшить скорость (-x)",
-    actionToggle: "Показать / Скрыть панель",
+    actionSet: "Скорость (напр. 8.0x)",
+    actionInc: "Увеличить (+x)",
+    actionDec: "Уменьшить (-x)",
+    actionToggle: "Показать / Скрыть",
     saveShortcutBtn: "Сохранить",
     updateShortcutBtn: "Обновить",
-    activeShortcutsLabel: "Активные клавиши:",
+    activeShortcutsLabel: "Активные клавиши",
     editBtn: "Изменить",
     removeBtn: "Удалить",
-    resetDefaultsBtn: "Сбросить настройки",
+    resetDefaultsBtn: "Сброс",
     doneBtn: "Готово",
     descSet: "Переключает на {val}x (2-е нажатие возвращает прежнюю)",
     descInc: "Увеличивает скорость на +{val}x",
@@ -366,7 +447,7 @@ const TRANSLATIONS = {
     descToggle: "Показывает или скрывает панель",
     alertEmptyKey: "Введите клавишу для быстрого доступа.",
     alertInvalidVal: "Введите корректное значение от 0.05 до 16.",
-    confirmReset: "Восстановить клавиши, кнопки, позицию и размер по умолчанию?"
+    confirmReset: "Восстановить все настройки по умолчанию?"
   },
   id: {
     langName: "🇮🇩 Bahasa Indonesia",
@@ -379,27 +460,36 @@ const TRANSLATIONS = {
     ctxRemove: "Hapus nilai",
     ctxSettings: "Pengaturan",
     modalTitle: "⚙️ Pengaturan",
-    langLabel: "Bahasa antarmuka",
-    posLabel: "Posisi bilah di layar (atau seret bagian atas)",
+    langLabel: "Bahasa",
+    appearanceLabel: "Tampilan",
+    transparentModeLabel: "Mode Transparan",
+    bgColorLabel: "Warna menu",
+    btnColorLabel: "Warna tombol",
+    rgbPlaceholder: "255, 0, 0 atau #FF0000",
+    eyedropperBtn: "Pipet",
+    eyedropperUnsupported: "Pipet warna tidak didukung di browser ini.",
+    opacityLabel: "Opasitas Menu",
+    btnOpacityLabel: "Opasitas Tombol",
+    posLabel: "Posisi",
     posTopLeft: "↖ Kiri Atas",
     posTopCenter: "⬆ Tengah Atas",
     posTopRight: "↗ Kanan Atas",
     posBottomLeft: "↙ Kiri Bawah",
     posBottomCenter: "⬇ Tengah Bawah",
     posBottomRight: "↘ Kanan Bawah",
-    addShortcutTitle: "Tambah pintasan baru",
-    editShortcutTitle: "Mengedit tombol",
+    addShortcutTitle: "Pintasan Baru",
+    editShortcutTitle: "Edit Tombol",
     keyPlaceholder: "Tombol",
-    actionSet: "Alihkan kecepatan tetap (mis. 8.0x)",
-    actionInc: "Tambah kecepatan (+x)",
-    actionDec: "Kurangi kecepatan (-x)",
-    actionToggle: "Tampilkan / Sembunyikan bilah",
-    saveShortcutBtn: "Simpan Pintasan",
-    updateShortcutBtn: "Perbarui Pintasan",
-    activeShortcutsLabel: "Pintasan aktif:",
+    actionSet: "Alihkan kecepatan (mis. 8.0x)",
+    actionInc: "Tambah (+x)",
+    actionDec: "Kurangi (-x)",
+    actionToggle: "Tampilkan / Sembunyikan",
+    saveShortcutBtn: "Simpan",
+    updateShortcutBtn: "Perbarui",
+    activeShortcutsLabel: "Pintasan Aktif",
     editBtn: "Edit",
     removeBtn: "Hapus",
-    resetDefaultsBtn: "Pulihkan Default",
+    resetDefaultsBtn: "Reset",
     doneBtn: "Selesai",
     descSet: "Beralih ke {val}x (tekan ke-2 kembali ke sebelumnya)",
     descInc: "Menambah kecepatan sebesar +{val}x",
@@ -407,7 +497,7 @@ const TRANSLATIONS = {
     descToggle: "Menampilkan atau menyembunyikan bilah",
     alertEmptyKey: "Masukkan tombol untuk pintasan.",
     alertInvalidVal: "Masukkan nilai valid antara 0.05 dan 16.",
-    confirmReset: "Pulihkan pintasan, tombol, posisi, dan ukuran ke default?"
+    confirmReset: "Pulihkan semua pengaturan ke default?"
   },
   ur: {
     langName: "🇵🇰 اردو",
@@ -420,27 +510,36 @@ const TRANSLATIONS = {
     ctxRemove: "قدر ہٹائیں",
     ctxSettings: "ترتیبات",
     modalTitle: "⚙️ ترتیبات",
-    langLabel: "انٹرفیس کی زبان",
-    posLabel: "اسکرین پر بار کی پوزیشن (یا اوپر سے گھسیٹیں)",
+    langLabel: "زبان",
+    appearanceLabel: "ظاہری شکل",
+    transparentModeLabel: "شفاف موڈ",
+    bgColorLabel: "مینو کا رنگ",
+    btnColorLabel: "بٹنوں کا رنگ",
+    rgbPlaceholder: "255, 0, 0 یا #FF0000",
+    eyedropperBtn: "آئی ڈراپر",
+    eyedropperUnsupported: "اس براؤزر میں آئی ڈراپر دستیاب نہیں ہے۔",
+    opacityLabel: "مینو کی شفافیت",
+    btnOpacityLabel: "بٹنوں کی شفافیت",
+    posLabel: "پوزیشن",
     posTopLeft: "↖ اوپر بائیں",
     posTopCenter: "⬆ اوپر درمیان",
     posTopRight: "↗ اوپر دائیں",
     posBottomLeft: "↙ نیچے بائیں",
     posBottomCenter: "⬇ نیچے درمیان",
     posBottomRight: "↘ نیچے دائیں",
-    addShortcutTitle: "نیا شارٹ کٹ شامل کریں",
+    addShortcutTitle: "نیا شارٹ کٹ",
     editShortcutTitle: "بٹن میں ترمیم",
     keyPlaceholder: "بٹن",
-    actionSet: "مقررہ رفتار تبدیل کریں (مثلاً 8.0x)",
-    actionInc: "رفتار بڑھائیں (+x)",
-    actionDec: "رفتار کم کریں (-x)",
-    actionToggle: "بار دکھائیں / چھپائیں",
-    saveShortcutBtn: "شارٹ کٹ محفوظ کریں",
-    updateShortcutBtn: "شارٹ کٹ اپ ڈیٹ کریں",
-    activeShortcutsLabel: "فعال شارٹ کٹس:",
+    actionSet: "رفتار تبدیل کریں (مثلاً 8.0x)",
+    actionInc: "بڑھائیں (+x)",
+    actionDec: "کم کریں (-x)",
+    actionToggle: "دکھائیں / چھپائیں",
+    saveShortcutBtn: "محفوظ کریں",
+    updateShortcutBtn: "اپ ڈیٹ کریں",
+    activeShortcutsLabel: "فعال شارٹ کٹس",
     editBtn: "ترمیم",
     removeBtn: "ہٹائیں",
-    resetDefaultsBtn: "ڈیفالٹ بحال کریں",
+    resetDefaultsBtn: "ڈیفالٹ",
     doneBtn: "مکمل",
     descSet: "{val}x پر منتقل کریں (دوسری بار دبانے پر پچھلی رفتار)",
     descInc: "رفتار میں +{val}x اضافہ کریں",
@@ -448,7 +547,7 @@ const TRANSLATIONS = {
     descToggle: "فلوٹنگ بار دکھائیں یا چھپائیں",
     alertEmptyKey: "براہ کرم شارٹ کٹ کے لیے کوئی بٹن درج کریں۔",
     alertInvalidVal: "براہ کرم 0.05 اور 16 کے درمیان درست قدر درج کریں۔",
-    confirmReset: "کیا آپ شارٹ کٹس، بٹن، پوزیشن اور سائز کو ڈیفالٹ پر بحال کرنا چاہتے ہیں؟"
+    confirmReset: "کیا آپ تمام ترتیبات کو ڈیفالٹ پر بحال کرنا چاہتے ہیں؟"
   },
   de: {
     langName: "🇩🇪 Deutsch",
@@ -461,27 +560,36 @@ const TRANSLATIONS = {
     ctxRemove: "Wert entfernen",
     ctxSettings: "Einstellungen",
     modalTitle: "⚙️ Einstellungen",
-    langLabel: "Sprache der Oberfläche",
-    posLabel: "Position auf dem Bildschirm (oder oben ziehen)",
+    langLabel: "Sprache",
+    appearanceLabel: "Darstellung",
+    transparentModeLabel: "Transparenter Modus",
+    bgColorLabel: "Menüfarbe",
+    btnColorLabel: "Tastenfarbe",
+    rgbPlaceholder: "255, 0, 0 oder #FF0000",
+    eyedropperBtn: "Pipette",
+    eyedropperUnsupported: "Die Pipette wird in diesem Browser nicht unterstützt.",
+    opacityLabel: "Menü-Deckkraft",
+    btnOpacityLabel: "Tasten-Deckkraft",
+    posLabel: "Position",
     posTopLeft: "↖ Oben Links",
     posTopCenter: "⬆ Oben Mitte",
     posTopRight: "↗ Oben Rechts",
     posBottomLeft: "↙ Unten Links",
     posBottomCenter: "⬇ Unten Mitte",
     posBottomRight: "↘ Unten Rechts",
-    addShortcutTitle: "Neues Tastenkürzel hinzufügen",
+    addShortcutTitle: "Neues Kürzel",
     editShortcutTitle: "Taste bearbeiten",
     keyPlaceholder: "Taste",
-    actionSet: "Feste Geschwindigkeit umschalten (z. B. 8.0x)",
-    actionInc: "Geschwindigkeit erhöhen (+x)",
-    actionDec: "Geschwindigkeit verringern (-x)",
-    actionToggle: "Leiste ein- / ausblenden",
+    actionSet: "Geschwindigkeit (z. B. 8.0x)",
+    actionInc: "Erhöhen (+x)",
+    actionDec: "Verringern (-x)",
+    actionToggle: "Ein- / Ausblenden",
     saveShortcutBtn: "Speichern",
     updateShortcutBtn: "Aktualisieren",
-    activeShortcutsLabel: "Aktive Tastenkürzel:",
+    activeShortcutsLabel: "Aktive Kürzel",
     editBtn: "Bearbeiten",
     removeBtn: "Entfernen",
-    resetDefaultsBtn: "Standard wiederherstellen",
+    resetDefaultsBtn: "Standard",
     doneBtn: "Fertig",
     descSet: "Schaltet auf {val}x (2. Drücken: vorherige Geschwindigkeit)",
     descInc: "Erhöht Geschwindigkeit um +{val}x",
@@ -489,7 +597,7 @@ const TRANSLATIONS = {
     descToggle: "Blendet die schwebende Leiste ein oder aus",
     alertEmptyKey: "Bitte gib eine Taste für das Kürzel ein.",
     alertInvalidVal: "Bitte gib einen gültigen Wert zwischen 0.05 und 16 ein.",
-    confirmReset: "Tastenkürzel, Buttons, Position und Größe auf Standard zurücksetzen?"
+    confirmReset: "Alle Einstellungen auf Standard zurücksetzen?"
   }
 };
 
@@ -508,7 +616,7 @@ const DEFAULT_CONFIG = {
     { key: "r", action: "set", value: 1.0 },
     { key: "d", action: "inc", value: 0.25 },
     { key: "s", action: "dec", value: 0.25 },
-    { key: "v", action: "toggle", value: 0 }
+    { key: "n", action: "toggle", value: 0 }
   ],
   position: {
     mode: "preset",
@@ -516,7 +624,14 @@ const DEFAULT_CONFIG = {
     left: null,
     top: null
   },
-  scale: 1.0
+  scale: 1.0,
+  appearance: {
+    transparentMode: false,
+    bgColor: "#141416",
+    btnColor: "#cfcfcf",
+    opacity: 0.92,
+    btnOpacity: 1.0
+  }
 };
 
 let config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
@@ -554,6 +669,123 @@ function getActionDescription(item) {
   if (item.action === "dec") return t("descDec").replace("{val}", item.value);
   if (item.action === "toggle") return t("descToggle");
   return "";
+}
+
+/* ---------------- CORES RGB, HEX & TRANSPARÊNCIA ---------------- */
+
+function hexToRgb(hex) {
+  const clean = (hex || "#141416").replace("#", "");
+  const num = parseInt(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean, 16);
+  return {
+    r: (num >> 16) & 255,
+    g: (num >> 8) & 255,
+    b: num & 255
+  };
+}
+
+function rgbToHex(r, g, b) {
+  const clamp = (n) => Math.max(0, Math.min(255, Math.round(Number(n))));
+  return (
+    "#" +
+    [clamp(r), clamp(g), clamp(b)]
+      .map((x) => x.toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
+function formatHexToRgbString(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  return `${r}, ${g}, ${b}`;
+}
+
+function parseColorInputToHex(str) {
+  if (!str) return null;
+  const trimmed = str.trim();
+
+  const hexMatch = trimmed.match(/^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+  if (hexMatch) {
+    let h = hexMatch[1];
+    if (h.length === 3) {
+      h = h.split("").map((c) => c + c).join("");
+    }
+    return `#${h.toLowerCase()}`;
+  }
+
+  const rgbMatch = trimmed.match(/^(?:rgb\s*\(\s*)?(\d{1,3})\s*[,;\s]\s*(\d{1,3})\s*[,;\s]\s*(\d{1,3})\s*\)?$/i);
+  if (rgbMatch) {
+    const r = Number(rgbMatch[1]);
+    const g = Number(rgbMatch[2]);
+    const b = Number(rgbMatch[3]);
+    if (r <= 255 && g <= 255 && b <= 255) {
+      return rgbToHex(r, g, b);
+    }
+  }
+
+  return null;
+}
+
+function applyButtonsColor() {
+  const app = config.appearance || DEFAULT_CONFIG.appearance;
+  const btnHex = app.btnColor || "#cfcfcf";
+  const isTransparentMode = Boolean(app.transparentMode);
+  const rawBtnOpacity = typeof app.btnOpacity === "number" ? app.btnOpacity : 1.0;
+  const effectiveBtnOpacity = isTransparentMode ? 0 : rawBtnOpacity;
+
+  const { r, g, b } = hexToRgb(btnHex);
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  const textColor = effectiveBtnOpacity < 0.45
+    ? "#ffffff"
+    : (brightness > 145 ? "#111111" : "#ffffff");
+
+  document.querySelectorAll("#speeder-presets .speeder-btn").forEach((btn) => {
+    if (btn.classList.contains("speeder-btn-add")) {
+      const addAlpha = isTransparentMode ? 0 : Number((effectiveBtnOpacity * 0.35).toFixed(2));
+      const borderAlpha = isTransparentMode ? 0.25 : Number(Math.max(0.25, effectiveBtnOpacity * 0.65).toFixed(2));
+      btn.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${addAlpha})`;
+      btn.style.border = `1px solid rgba(255, 255, 255, ${borderAlpha})`;
+      btn.style.color = "#ffffff";
+      btn.style.textShadow = effectiveBtnOpacity < 0.45 ? "0 1px 3px rgba(0,0,0,0.9)" : "none";
+    } else {
+      btn.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${effectiveBtnOpacity})`;
+      btn.style.border = effectiveBtnOpacity < 0.45
+        ? "1px solid rgba(255, 255, 255, 0.22)"
+        : "none";
+      btn.style.color = textColor;
+      btn.style.textShadow = effectiveBtnOpacity < 0.45 ? "0 1px 3px rgba(0,0,0,0.9)" : "none";
+    }
+  });
+}
+
+function applyPanelAppearance() {
+  const panel = document.getElementById("speeder-panel");
+  if (!panel) return;
+
+  const app = config.appearance || DEFAULT_CONFIG.appearance;
+  const hex = app.bgColor || "#141416";
+  const isTransparentMode = Boolean(app.transparentMode);
+  const rawOpacity = typeof app.opacity === "number" ? app.opacity : 0.92;
+  const effectiveOpacity = isTransparentMode ? 0 : rawOpacity;
+  const { r, g, b } = hexToRgb(hex);
+
+  panel.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${effectiveOpacity})`;
+  panel.style.backdropFilter = effectiveOpacity > 0.25 ? "blur(10px)" : "none";
+  panel.style.webkitBackdropFilter = effectiveOpacity > 0.25 ? "blur(10px)" : "none";
+  panel.style.boxShadow = effectiveOpacity < 0.25 ? "none" : "0 10px 28px rgba(0, 0, 0, 0.65)";
+
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  const isLightBg = brightness > 155 && effectiveOpacity > 0.45;
+  panel.style.color = isLightBg ? "#111111" : "#ffffff";
+  panel.style.textShadow = effectiveOpacity < 0.35 ? "0 1px 3px rgba(0, 0, 0, 0.9)" : "none";
+  panel.style.borderColor = effectiveOpacity < 0.2
+    ? "rgba(255, 255, 255, 0.16)"
+    : (isLightBg ? "rgba(0, 0, 0, 0.2)" : "rgba(255, 255, 255, 0.14)");
+
+  const slider = document.getElementById("speeder-slider");
+  if (slider) {
+    slider.style.accentColor = app.btnColor || (isLightBg ? "#111111" : "#ffffff");
+  }
+
+  applyButtonsColor();
 }
 
 /* ---------------- POSICIONAMENTO, ARRASTAR & ESCALA PROPORCIONAL ---------------- */
@@ -836,6 +1068,8 @@ function renderPresets() {
     }
   };
   container.appendChild(addBtn);
+
+  applyButtonsColor();
 }
 
 /* ---------------- TELA DE CONFIGURAÇÕES & ATUALIZAÇÃO DE IDIOMA ---------------- */
@@ -855,6 +1089,36 @@ function updateUITexts() {
 
   const langLabel = document.getElementById("speeder-lang-label");
   if (langLabel) langLabel.textContent = t("langLabel");
+
+  const appLabel = document.getElementById("speeder-appearance-label");
+  if (appLabel) appLabel.textContent = t("appearanceLabel");
+
+  const transModeLabel = document.getElementById("speeder-transmode-label");
+  if (transModeLabel) transModeLabel.textContent = t("transparentModeLabel");
+
+  const bgColorLabel = document.getElementById("speeder-bgcolor-label");
+  if (bgColorLabel) bgColorLabel.textContent = t("bgColorLabel");
+
+  const btnColorLabel = document.getElementById("speeder-btncolor-label");
+  if (btnColorLabel) btnColorLabel.textContent = t("btnColorLabel");
+
+  const bgRgbInp = document.getElementById("speeder-inp-color-rgb");
+  if (bgRgbInp) bgRgbInp.placeholder = t("rgbPlaceholder");
+
+  const btnRgbInp = document.getElementById("speeder-inp-btncolor-rgb");
+  if (btnRgbInp) btnRgbInp.placeholder = t("rgbPlaceholder");
+
+  const eyedropperText = document.getElementById("speeder-eyedropper-text");
+  if (eyedropperText) eyedropperText.textContent = t("eyedropperBtn");
+
+  const btnEyedropperText = document.getElementById("speeder-btn-eyedropper-text");
+  if (btnEyedropperText) btnEyedropperText.textContent = t("eyedropperBtn");
+
+  const opacityLabel = document.getElementById("speeder-opacity-label");
+  if (opacityLabel) opacityLabel.textContent = t("opacityLabel");
+
+  const btnOpacityLabel = document.getElementById("speeder-btnopacity-label");
+  if (btnOpacityLabel) btnOpacityLabel.textContent = t("btnOpacityLabel");
 
   const posLabel = document.getElementById("speeder-pos-label");
   if (posLabel) posLabel.textContent = t("posLabel");
@@ -893,7 +1157,7 @@ function updateUITexts() {
   if (doneBtn) doneBtn.textContent = t("doneBtn");
 
   if (editingIndex !== null && config.shortcuts[editingIndex]) {
-    document.getElementById("speeder-form-title").textContent = `${t("editShortcutTitle")} "${config.shortcuts[editingIndex].key.toUpperCase()}"`;
+    document.getElementById("speeder-form-title").textContent = `${t("editShortcutTitle")} (${config.shortcuts[editingIndex].key.toUpperCase()})`;
     document.getElementById("speeder-save-key-btn").textContent = t("updateShortcutBtn");
   } else {
     const formTitle = document.getElementById("speeder-form-title");
@@ -934,7 +1198,7 @@ function renderShortcutsList() {
       const item = config.shortcuts[idx];
       editingIndex = idx;
 
-      document.getElementById("speeder-form-title").textContent = `${t("editShortcutTitle")} "${item.key.toUpperCase()}"`;
+      document.getElementById("speeder-form-title").textContent = `${t("editShortcutTitle")} (${item.key.toUpperCase()})`;
       document.getElementById("speeder-inp-key").value = item.key.toUpperCase();
       document.getElementById("speeder-inp-action").value = item.action;
       const valInput = document.getElementById("speeder-inp-val");
@@ -966,11 +1230,45 @@ function resetShortcutForm() {
   document.getElementById("speeder-save-key-btn").textContent = t("saveShortcutBtn");
 }
 
+function syncAppearanceInputs() {
+  const app = config.appearance || DEFAULT_CONFIG.appearance;
+  const bgHex = app.bgColor || "#141416";
+  const btnHex = app.btnColor || "#cfcfcf";
+  const isTrans = Boolean(app.transparentMode);
+
+  const transModeInp = document.getElementById("speeder-inp-transmode");
+  const colorInp = document.getElementById("speeder-inp-color");
+  const colorRgbInp = document.getElementById("speeder-inp-color-rgb");
+  const btnColorInp = document.getElementById("speeder-inp-btncolor");
+  const btnColorRgbInp = document.getElementById("speeder-inp-btncolor-rgb");
+  const opacityInp = document.getElementById("speeder-inp-opacity");
+  const opacityVal = document.getElementById("speeder-opacity-val");
+  const btnOpacityInp = document.getElementById("speeder-inp-btnopacity");
+  const btnOpacityVal = document.getElementById("speeder-btnopacity-val");
+
+  if (transModeInp) transModeInp.checked = isTrans;
+  if (colorInp) colorInp.value = bgHex;
+  if (colorRgbInp) colorRgbInp.value = formatHexToRgbString(bgHex);
+  if (btnColorInp) btnColorInp.value = btnHex;
+  if (btnColorRgbInp) btnColorRgbInp.value = formatHexToRgbString(btnHex);
+
+  const rawPct = Math.round((typeof app.opacity === "number" ? app.opacity : 0.92) * 100);
+  const displayMenuPct = isTrans ? 0 : rawPct;
+  if (opacityInp) opacityInp.value = displayMenuPct;
+  if (opacityVal) opacityVal.textContent = `${displayMenuPct}%`;
+
+  const rawBtnPct = Math.round((typeof app.btnOpacity === "number" ? app.btnOpacity : 1.0) * 100);
+  const displayBtnPct = isTrans ? 0 : rawBtnPct;
+  if (btnOpacityInp) btnOpacityInp.value = displayBtnPct;
+  if (btnOpacityVal) btnOpacityVal.textContent = `${displayBtnPct}%`;
+}
+
 function openSettingsModal() {
   const overlay = document.getElementById("speeder-settings-overlay");
   if (!overlay) return;
   const langSelect = document.getElementById("speeder-inp-lang");
   if (langSelect) langSelect.value = config.lang || "en";
+  syncAppearanceInputs();
   resetShortcutForm();
   updateUITexts();
   updatePresetButtonsUI();
@@ -1006,6 +1304,7 @@ function injectUI() {
 
   makePanelDraggable(panel, document.getElementById("speeder-drag-handle"));
   makePanelResizable(panel, document.getElementById("speeder-resize-handle"));
+  applyPanelAppearance();
   applyPanelTransformAndPosition();
 
   panel.oncontextmenu = (e) => {
@@ -1034,17 +1333,64 @@ function injectUI() {
       </div>
       <div class="speeder-modal-body">
 
-        <div class="speeder-form-box">
-          <div class="speeder-form-row" style="align-items: center; justify-content: space-between;">
-            <strong id="speeder-lang-label" style="font-size: 13px;"></strong>
-            <select id="speeder-inp-lang" class="speeder-select" style="max-width: 210px;">
+        <div class="speeder-card">
+          <div class="speeder-row-between">
+            <span id="speeder-lang-label" class="speeder-label"></span>
+            <select id="speeder-inp-lang" class="speeder-select speeder-lang-select">
               ${langOptionsHTML}
             </select>
           </div>
         </div>
+
+        <div class="speeder-card">
+          <h4 id="speeder-appearance-label" class="speeder-section-title"></h4>
+          <div class="speeder-row-between">
+            <span id="speeder-transmode-label" class="speeder-label"></span>
+            <label class="speeder-switch">
+              <input type="checkbox" id="speeder-inp-transmode">
+              <span class="speeder-switch-slider"></span>
+            </label>
+          </div>
+          <div class="speeder-row-between">
+            <span id="speeder-bgcolor-label" class="speeder-label"></span>
+            <div class="speeder-color-group">
+              <input type="color" id="speeder-inp-color" class="speeder-color-picker" value="#141416">
+              <input type="text" id="speeder-inp-color-rgb" class="speeder-input speeder-rgb-input" value="20, 20, 22">
+              <button type="button" id="speeder-eyedropper-btn" class="speeder-eyedropper-btn">
+                <span>💉</span>
+                <span id="speeder-eyedropper-text"></span>
+              </button>
+            </div>
+          </div>
+          <div class="speeder-row-between">
+            <span id="speeder-btncolor-label" class="speeder-label"></span>
+            <div class="speeder-color-group">
+              <input type="color" id="speeder-inp-btncolor" class="speeder-color-picker" value="#cfcfcf">
+              <input type="text" id="speeder-inp-btncolor-rgb" class="speeder-input speeder-rgb-input" value="207, 207, 207">
+              <button type="button" id="speeder-btn-eyedropper-btn" class="speeder-eyedropper-btn">
+                <span>💉</span>
+                <span id="speeder-btn-eyedropper-text"></span>
+              </button>
+            </div>
+          </div>
+          <div class="speeder-row-between">
+            <span id="speeder-opacity-label" class="speeder-label"></span>
+            <div class="speeder-opacity-group">
+              <input type="range" id="speeder-inp-opacity" min="0" max="100" step="1" value="92">
+              <span id="speeder-opacity-val" class="speeder-opacity-val">92%</span>
+            </div>
+          </div>
+          <div class="speeder-row-between">
+            <span id="speeder-btnopacity-label" class="speeder-label"></span>
+            <div class="speeder-opacity-group">
+              <input type="range" id="speeder-inp-btnopacity" min="0" max="100" step="1" value="100">
+              <span id="speeder-btnopacity-val" class="speeder-btnopacity-val">100%</span>
+            </div>
+          </div>
+        </div>
         
-        <div class="speeder-form-box">
-          <strong id="speeder-pos-label" style="font-size: 13px;"></strong>
+        <div class="speeder-card">
+          <h4 id="speeder-pos-label" class="speeder-section-title"></h4>
           <div class="speeder-pos-grid">
             <button class="speeder-pos-btn" data-pos="top-left"></button>
             <button class="speeder-pos-btn" data-pos="top-center"></button>
@@ -1055,9 +1401,9 @@ function injectUI() {
           </div>
         </div>
 
-        <div class="speeder-form-box">
-          <strong id="speeder-form-title" style="font-size: 13px;"></strong>
-          <div class="speeder-form-row">
+        <div class="speeder-card">
+          <h4 id="speeder-form-title" class="speeder-section-title"></h4>
+          <div class="speeder-shortcut-form">
             <input type="text" id="speeder-inp-key" class="speeder-input speeder-input-key" maxlength="1">
             <select id="speeder-inp-action" class="speeder-select">
               <option value="set"></option>
@@ -1070,7 +1416,7 @@ function injectUI() {
           <button id="speeder-save-key-btn" class="speeder-primary-btn"></button>
         </div>
 
-        <strong id="speeder-active-label" style="font-size: 13px; color: #cccccc;"></strong>
+        <h4 id="speeder-active-label" class="speeder-section-title" style="padding-left: 2px;"></h4>
         <div class="speeder-key-list" id="speeder-key-list"></div>
       </div>
       <div class="speeder-modal-footer">
@@ -1081,6 +1427,37 @@ function injectUI() {
   `;
   document.body.appendChild(overlay);
 
+  function setAppearanceColor(targetProp, hexValue) {
+    config.appearance = { ...DEFAULT_CONFIG.appearance, ...config.appearance };
+    config.appearance[targetProp] = hexValue;
+    syncAppearanceInputs();
+    applyPanelAppearance();
+    saveConfig();
+  }
+
+  async function pickScreenColor(targetProp) {
+    if (!("EyeDropper" in window)) {
+      alert(t("eyedropperUnsupported"));
+      return;
+    }
+    try {
+      overlay.style.opacity = "0";
+      overlay.style.pointerEvents = "none";
+
+      const eyeDropper = new window.EyeDropper();
+      const result = await eyeDropper.open();
+
+      if (result && result.sRGBHex) {
+        setAppearanceColor(targetProp, result.sRGBHex);
+      }
+    } catch (err) {
+      // Cancelado com ESC
+    } finally {
+      overlay.style.opacity = "1";
+      overlay.style.pointerEvents = "auto";
+    }
+  }
+
   const langSelect = document.getElementById("speeder-inp-lang");
   langSelect.value = config.lang || "en";
   langSelect.onchange = () => {
@@ -1089,6 +1466,99 @@ function injectUI() {
     updateUITexts();
   };
 
+  // Alternar Modo Transparente (0% menu e 0% botões)
+  const transModeInput = document.getElementById("speeder-inp-transmode");
+  transModeInput.addEventListener("change", (e) => {
+    config.appearance = { ...DEFAULT_CONFIG.appearance, ...config.appearance };
+    config.appearance.transparentMode = e.target.checked;
+    syncAppearanceInputs();
+    applyPanelAppearance();
+    saveConfig();
+  });
+
+  // Cor do Menu: Seletor Visual + Input RGB/Hex + Conta-gotas
+  const colorInput = document.getElementById("speeder-inp-color");
+  const colorRgbInput = document.getElementById("speeder-inp-color-rgb");
+
+  colorInput.addEventListener("input", (e) => {
+    setAppearanceColor("bgColor", e.target.value);
+  });
+
+  colorRgbInput.addEventListener("input", (e) => {
+    const parsed = parseColorInputToHex(e.target.value);
+    if (parsed) {
+      config.appearance = { ...DEFAULT_CONFIG.appearance, ...config.appearance };
+      config.appearance.bgColor = parsed;
+      colorInput.value = parsed;
+      applyPanelAppearance();
+      saveConfig();
+    }
+  });
+
+  colorRgbInput.addEventListener("blur", () => syncAppearanceInputs());
+
+  document.getElementById("speeder-eyedropper-btn").onclick = () => {
+    pickScreenColor("bgColor");
+  };
+
+  // Cor dos Botões: Seletor Visual + Input RGB/Hex + Conta-gotas
+  const btnColorInput = document.getElementById("speeder-inp-btncolor");
+  const btnColorRgbInput = document.getElementById("speeder-inp-btncolor-rgb");
+
+  btnColorInput.addEventListener("input", (e) => {
+    setAppearanceColor("btnColor", e.target.value);
+  });
+
+  btnColorRgbInput.addEventListener("input", (e) => {
+    const parsed = parseColorInputToHex(e.target.value);
+    if (parsed) {
+      config.appearance = { ...DEFAULT_CONFIG.appearance, ...config.appearance };
+      config.appearance.btnColor = parsed;
+      btnColorInput.value = parsed;
+      applyPanelAppearance();
+      saveConfig();
+    }
+  });
+
+  btnColorRgbInput.addEventListener("blur", () => syncAppearanceInputs());
+
+  document.getElementById("speeder-btn-eyedropper-btn").onclick = () => {
+    pickScreenColor("btnColor");
+  };
+
+  // Opacidade do Menu
+  const opacityInput = document.getElementById("speeder-inp-opacity");
+  const opacityValSpan = document.getElementById("speeder-opacity-val");
+  opacityInput.addEventListener("input", (e) => {
+    const pct = Number(e.target.value);
+    opacityValSpan.textContent = `${pct}%`;
+    config.appearance = { ...DEFAULT_CONFIG.appearance, ...config.appearance };
+    if (pct > 0 && config.appearance.transparentMode) {
+      config.appearance.transparentMode = false;
+      transModeInput.checked = false;
+    }
+    config.appearance.opacity = Number((pct / 100).toFixed(2));
+    applyPanelAppearance();
+    saveConfig();
+  });
+
+  // Opacidade dos Botões
+  const btnOpacityInput = document.getElementById("speeder-inp-btnopacity");
+  const btnOpacityValSpan = document.getElementById("speeder-btnopacity-val");
+  btnOpacityInput.addEventListener("input", (e) => {
+    const pct = Number(e.target.value);
+    btnOpacityValSpan.textContent = `${pct}%`;
+    config.appearance = { ...DEFAULT_CONFIG.appearance, ...config.appearance };
+    if (pct > 0 && config.appearance.transparentMode) {
+      config.appearance.transparentMode = false;
+      transModeInput.checked = false;
+    }
+    config.appearance.btnOpacity = Number((pct / 100).toFixed(2));
+    applyButtonsColor();
+    saveConfig();
+  });
+
+  // Posições Pré-setadas
   overlay.querySelectorAll(".speeder-pos-btn").forEach((btn) => {
     btn.onclick = () => {
       const chosenPos = btn.getAttribute("data-pos");
@@ -1155,6 +1625,8 @@ function injectUI() {
       config.lang = currentLang;
       activeToggleKey = null;
       saveConfig();
+      syncAppearanceInputs();
+      applyPanelAppearance();
       updateUITexts();
       applyPanelTransformAndPosition();
       updatePresetButtonsUI();
@@ -1215,7 +1687,11 @@ chrome.storage.local.get(["speederConfigV2"], (res) => {
       ...res.speederConfigV2,
       lang: res.speederConfigV2.lang || "en",
       position: res.speederConfigV2.position || DEFAULT_CONFIG.position,
-      scale: res.speederConfigV2.scale || 1.0
+      scale: res.speederConfigV2.scale || 1.0,
+      appearance: {
+        ...DEFAULT_CONFIG.appearance,
+        ...(res.speederConfigV2.appearance || {})
+      }
     };
   }
   injectUI();
